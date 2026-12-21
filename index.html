@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Majlis Poster aur Nikah Card Maker — Free Print-Ready PDF (Urdu)</title>
+<meta name="description" content="Free majlis poster aur nikah / aqiqa card maker. Form bharein aur print-ready PDF banayein, Urdu Nastaliq me. Kuch bhi server par save nahi hota, koi sign-up nahi.">
+<meta name="keywords" content="majlis poster, majlis poster maker, nikah card, shadi card urdu, aqiqa card, majlis poster urdu pdf, nikah nama card format">
+<link rel="canonical" href="https://card-maker-nu.vercel.app/">
+<meta property="og:title" content="Majlis Poster aur Nikah Card Maker — print-ready PDF">
+<meta property="og:description" content="Majlis poster (A4/A3) aur nikah / aqiqa card (A5), Urdu me, free, browser me.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b1b3a">
+<link rel="stylesheet" href="css/card.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span class="brand-text">
+        <strong>Majlis aur Cards</strong>
+        <small>Free · Print-ready PDF</small>
+      </span>
+    </div>
+    <button class="btn btn-ghost header-print" id="printTop" type="button">Print</button>
+  </header>
+
+  <main>
+    <section class="app-hero">
+      <h1>Majlis poster aur nikah card, <em>5 minute</em> me</h1>
+      <p class="hero-sub">Template chunein, tafseel bharein, aur print-ready PDF le lein. Urdu Nastaliq me, sahi margin ke saath, trim-safe.</p>
+      <ul class="chips">
+        <li>100% free</li>
+        <li>Sign-up nahi</li>
+        <li>Server par kuch nahi</li>
+        <li>A4 · A3 · A5</li>
+      </ul>
+    </section>
+
+    <nav class="app-tabs" aria-label="View">
+      <button type="button" class="tab is-active" data-tab="form">Tafseel bharein</button>
+      <button type="button" class="tab" data-tab="preview">Design dekhein</button>
+    </nav>
+
+    <div class="app-grid" id="appGrid" data-tab="form">
+
+      <section class="app-form" aria-label="Card form">
+        <h2 class="sec-head"><span class="num">1</span>Template</h2>
+        <div class="picker" id="tplPicker"></div>
+
+        <h2 class="sec-head"><span class="num">2</span>Kaghaz ka size</h2>
+        <div class="picker sizes" id="sizePicker"></div>
+
+        <h2 class="sec-head"><span class="num">3</span>Bhasha aur tafseel</h2>
+        <div class="field">
+          <div class="segmented" id="langGroup" role="group" aria-label="Bhasha">
+            <button type="button" data-lang="ur" class="is-active">اردو</button>
+            <button type="button" data-lang="hi">हिंदी</button>
+            <button type="button" data-lang="en">English</button>
+          </div>
+        </div>
+        <div id="formFields"></div>
+
+        <div class="form-foot">
+          <button type="button" class="btn btn-link danger" id="resetAll">Sab mitayein</button>
+        </div>
+      </section>
+
+      <aside class="preview-shell" id="previewShell" aria-label="Card preview">
+        <div class="preview-bar">
+          <span class="preview-label">Yahi print hoga</span>
+          <span class="preview-zoom" id="fitNote"></span>
+        </div>
+        <div class="preview-viewport" id="previewViewport">
+          <div class="preview-fit" id="previewFit">
+            <div class="preview-scale" id="previewScale"></div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+    <section class="app-seo">
+      <h2>Kaise banayein</h2>
+      <ol class="steps">
+        <li><b>Template chunein.</b> Majlis poster, nikah card ya aqiqa card.</li>
+        <li><b>Kaghaz chunein.</b> Poster A4 ya A3; card A5 landscape.</li>
+        <li><b>Tafseel bharein.</b> Jo field khaali chhodiye wo card par nahi aayegi.</li>
+        <li><b>PDF download karein.</b> Print shop ko dein, trim hone ke baad bhi kuch nahi katega.</li>
+      </ol>
+
+      <h2>Trim-safe kya hota hai</h2>
+      <p>Print shop kaghaz ko charon taraf se 3 se 5 mm tak kaat deta hai. Isi liye har design me 8 mm ka trim zone chhoda gaya hai aur uske andar 12 mm se text shuru hota hai. Editor me ek dashed line se trim zone dikhta hai, lekin wo line PDF me nahi aati.</p>
+
+      <h2>Urdu typography</h2>
+      <p>Urdu Nastaliq font me chhapti hai, seedha daayen se baayen, har harf jude hue. Naam aur tareekh jaise angrezi hisse apni jagah theek rehte hain, isliye "24 دسمبر 2026" ulta nahi hota.</p>
+
+      <h2>Sawaal jawab</h2>
+      <div class="faq">
+        <details><summary>Kya ye free hai?</summary><p>Haan. Koi fees nahi, koi sign-up nahi. Jitne PDF chahein banayein.</p></details>
+        <details><summary>Meri tafseel kahan jaati hai?</summary><p>Kahin nahi. Sab kuch aapke browser me banta hai; draft sirf isi phone me save hota hai.</p></details>
+        <details><summary>Print shop ko kya dena hai?</summary><p>PDF download karke dein. A4, A3 ya A5 — jis size ka chuna hai, PDF usi size ka banta hai.</p></details>
+        <details><summary>Apna design banao sakte hain?</summary><p>Yahan templates tayyar hain. Bilkul apna design chahiye to Zama Designs se banwayein.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p><b>Majlis aur Cards</b> · free, browser me chalta hai, kuch save nahi karta.</p>
+  </footer>
+
+  <div class="app-actions">
+    <button type="button" class="btn btn-primary" id="pdfBtn">PDF download</button>
+    <button type="button" class="btn btn-outline" id="printBtn">Print</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<div id="sheetHost" aria-hidden="true"></div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Majlis aur Cards","applicationCategory":"DesignApplication","operatingSystem":"Any","description":"Free majlis poster and nikah / aqiqa card maker producing print-ready PDFs in Urdu, in the browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}
+</script>
+
+<script src="js/print-engine.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
