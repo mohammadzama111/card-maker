@@ -1,0 +1,318 @@
+/* card.css — print sheets for the majlis poster and the nikah / aqiqa card.
+   Every sheet is laid out at its exact paper size in mm, so the same node is
+   the on-screen preview and the printed page. */
+
+@font-face {
+  font-family: "Noto Nastaliq Urdu";
+  src: url("../fonts/nastaliq-arabic.woff2") format("woff2");
+  font-weight: 400;
+  font-display: block;
+}
+@font-face {
+  font-family: "Noto Nastaliq Urdu";
+  src: url("../fonts/nastaliq-arabic.woff2") format("woff2");
+  font-weight: 600;
+  font-display: block;
+}
+@font-face {
+  font-family: "Noto Nastaliq Urdu";
+  src: url("../fonts/nastaliq-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: block;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20A0-20BF;
+}
+@font-face {
+  font-family: "Noto Sans Devanagari";
+  src: url("../fonts/devanagari.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: block;
+}
+
+:root {
+  --navy: #0b1b3a;
+  --navy-2: #142a55;
+  --gold: #c9a24a;
+  --gold-soft: #e6cf9b;
+  --cream: #f8f2e4;
+  --ink: #16203a;
+  --f-ur: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+  --f-hi: "Noto Sans Devanagari", system-ui, sans-serif;
+  --f-en: Georgia, "Times New Roman", serif;
+}
+
+/* ---------- shared sheet ---------- */
+.card {
+  position: relative;
+  overflow: hidden;
+  background: var(--navy);
+  color: var(--cream);
+  font-family: var(--f-ur);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  box-sizing: border-box;
+}
+.card * { box-sizing: border-box; }
+.card[data-lang="ur"] { direction: rtl; }
+.card[data-lang="hi"] { direction: ltr; font-family: var(--f-hi); }
+.card[data-lang="en"] { direction: ltr; font-family: var(--f-en); }
+
+/* paper sizes */
+.card.size-a4 { width: 210mm; height: 297mm; }
+.card.size-a3 { width: 297mm; height: 420mm; }
+.card.size-a5l { width: 210mm; height: 148mm; }
+.card.size-a4l { width: 297mm; height: 210mm; }
+
+/* the area a shop may trim away: nothing that matters goes outside .card-safe */
+.card-trim {
+  position: absolute;
+  inset: 8mm;
+  border: 0.35pt dashed rgba(201, 162, 74, .55);
+  pointer-events: none;
+}
+.card-safe {
+  position: absolute;
+  inset: 12mm;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- ornaments (pure CSS, no images) ---------- */
+.rule {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  width: 100%;
+}
+.rule::before,
+.rule::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 0.6pt;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+.rule .dot {
+  width: 2.2mm;
+  height: 2.2mm;
+  transform: rotate(45deg);
+  border: 0.6pt solid var(--gold);
+  flex: 0 0 auto;
+}
+
+/* ---------- majlis poster ---------- */
+.poster .card-safe {
+  justify-content: flex-start;
+  padding: 3mm 2mm;
+}
+
+.poster .poster-frame {
+  position: absolute;
+  inset: 9mm;
+  border: 0.9pt solid var(--gold);
+}
+.poster .poster-frame::after {
+  content: "";
+  position: absolute;
+  inset: 2.2mm;
+  border: 0.4pt solid rgba(201, 162, 74, .5);
+}
+
+.poster .p-head { text-align: center; }
+.poster .bismillah {
+  font-size: 3.8mm;
+  line-height: 2;
+  color: var(--gold-soft);
+}
+.poster .p-title {
+  font-size: 11.2mm;
+  line-height: 1.75;
+  color: #fff8e7;
+  margin: 2.5mm 0 0;
+  font-weight: 600;
+}
+.poster .p-sub {
+  font-size: 5.6mm;
+  line-height: 1.95;
+  color: var(--gold-soft);
+  margin-top: 0.5mm;
+}
+
+/* the details sit in their own panel so the poster reads as a composition
+   rather than a form floating on a page */
+.poster .p-panel {
+  width: 160mm;
+  margin: 14mm auto 0;
+  padding: 7mm 9mm;
+  border: 0.5pt solid rgba(201, 162, 74, .55);
+  background: rgba(255, 255, 255, .028);
+}
+.poster .p-row {
+  display: flex;
+  align-items: baseline;
+  gap: 5mm;
+  padding: 3.4mm 0;
+}
+.poster .p-row + .p-row {
+  border-top: 0.3pt solid rgba(201, 162, 74, .28);
+}
+.poster .p-row .k {
+  flex: 0 0 32mm;
+  text-align: left;
+  font-size: 4.6mm;
+  line-height: 1.85;
+  color: var(--gold);
+}
+.card[data-lang="ur"].poster .p-row .k { text-align: right; }
+.poster .p-row .v {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 5.6mm;
+  line-height: 1.85;
+  color: #fffdf6;
+}
+.poster .p-verse {
+  margin: auto 0;
+  padding: 0 10mm;
+  text-align: center;
+  font-size: 5.8mm;
+  line-height: 2.1;
+  color: #cfd8ea;
+}
+
+.poster .p-foot {
+  padding-top: 7mm;
+  border-top: 0.4pt solid rgba(201, 162, 74, .38);
+  text-align: center;
+}
+.poster .p-foot .org {
+  font-size: 6mm;
+  line-height: 1.95;
+  color: #fff8e7;
+}
+.poster .p-foot .ask {
+  font-size: 4.9mm;
+  line-height: 2;
+  color: var(--gold-soft);
+}
+
+/* ---------- nikah / aqiqa card ---------- */
+.invite {
+  background: var(--cream);
+  color: var(--ink);
+}
+.invite .invite-frame {
+  position: absolute;
+  inset: 7mm;
+  border: 0.8pt solid var(--navy);
+}
+.invite .invite-frame::after {
+  content: "";
+  position: absolute;
+  inset: 1.8mm;
+  border: 0.4pt solid var(--gold);
+}
+.invite .card-safe {
+  inset: 13mm;
+  text-align: center;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1mm 4mm;
+}
+
+.invite .bismillah {
+  font-size: 3.2mm;
+  line-height: 2;
+  color: var(--navy);
+}
+.invite .invite-kicker {
+  font-size: 3.4mm;
+  line-height: 1.9;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+  margin-top: 0.5mm;
+}
+.invite .names {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 5mm;
+  margin: 2mm 0 5mm;
+  width: 100%;
+}
+.invite .name {
+  font-size: 8.4mm;
+  line-height: 1.8;
+  color: var(--navy);
+  font-weight: 600;
+}
+.invite .amp {
+  font-size: 4.4mm;
+  color: var(--gold);
+  line-height: 1.8;
+}
+.invite .invite-details {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 12mm;
+  flex-wrap: nowrap;
+  width: 100%;
+  padding: 0 4mm;
+}
+.invite .invite-details .item { max-width: 52mm; }
+.invite .item .k {
+  display: block;
+  font-size: 3mm;
+  line-height: 1.9;
+  color: #8a7850;
+}
+.invite .item .v {
+  display: block;
+  font-size: 4.2mm;
+  line-height: 1.85;
+  color: var(--ink);
+}
+.invite .invite-foot { width: 100%; }
+.invite .invite-host {
+  font-size: 4.2mm;
+  line-height: 1.9;
+  color: var(--navy);
+}
+.invite .invite-ask {
+  font-size: 3.3mm;
+  line-height: 1.9;
+  color: #6b5f45;
+}
+
+/* the live sheet lives off-screen but stays laid out, so it can be measured
+   and rasterised from any tab */
+#sheetHost {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* guides are for the editor only: they are removed before the PDF is made */
+.card .card-trim { display: none; }
+body.show-guides .card .card-trim { display: block; }
+
+@media print {
+  @page { size: auto; margin: 0; }
+  html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; }
+  .app { display: none !important; }
+  #sheetHost {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    z-index: auto !important;
+  }
+  .card-trim { display: none !important; }
+  .card { box-shadow: none !important; break-inside: avoid; page-break-inside: avoid; }
+}
