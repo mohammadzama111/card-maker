@@ -1,0 +1,9 @@
+node_modules
+test
+package.json
+package-lock.json
+README.md
+.vercel
+out-*.pdf
+out-*.png
+crop-*.png

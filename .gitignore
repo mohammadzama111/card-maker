@@ -1,0 +1,9 @@
+node_modules/
+.vercel/
+test/out/
+out-*.pdf
+out-*.png
+crop-*.png
+part*.png
+*.log
+.DS_Store
