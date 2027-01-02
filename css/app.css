@@ -496,3 +496,8 @@ textarea.inp { min-height: 84px; resize: vertical; line-height: 1.5; }
   transform-origin: top left;
 }
 .preview-scale .card { box-shadow: 0 10px 30px rgba(28, 26, 23, .22); }
+
+/* a11y: contrast (axe 02 Jan) */
+.pick small{color:#6b665f;opacity:1}
+.pick.is-active small{color:#fff;opacity:1}
+.preview-zoom{color:#6b665f}
